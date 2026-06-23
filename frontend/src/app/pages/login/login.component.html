@@ -1,0 +1,56 @@
+<div class="login-shell">
+  <div class="login-card-container">
+    <mat-card class="login-card">
+      <div class="login-head">
+        <!-- BHEL HPVP Logo -->
+        <div class="bhel-logo-container">
+          <svg width="60" height="60" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="bhel-logo">
+            <rect width="64" height="64" rx="14" fill="#0F172A"/>
+            <!-- Custom stylized corporate logo -->
+            <path d="M18 18H28C32 18 34 20 34 22.5C34 24.5 32.5 25.5 30.5 26C33 26.5 34.5 27.5 34.5 30C34.5 33 32 34 28 34H18V18Z" fill="#F4B400"/>
+            <path d="M22 21V31H27C29.5 31 30.5 30.5 30.5 29.5C30.5 28.5 29.5 28 27.5 28H25V25.5H27.5C29.5 25.5 30 25 30 24C30 23 29 21 27 21H22Z" fill="#0F172A"/>
+            <path d="M38 18H42V25H48V18H52V34H48V28H42V34H38V18Z" fill="#FFFFFF"/>
+          </svg>
+          <div class="bhel-text">BHEL HPVP</div>
+        </div>
+
+        <!-- Smart Material Gatepass Management title -->
+        <h1 class="login-title">Smart Material Gatepass Management</h1>
+      </div>
+
+      <form [formGroup]="loginForm" (ngSubmit)="submit()">
+        <!-- Username field -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Username</mat-label>
+          <mat-icon matPrefix>person</mat-icon>
+          <input matInput formControlName="username" autocomplete="username" placeholder="Enter username" />
+          <mat-error *ngIf="loginForm.get('username')?.hasError('required')">Username is required</mat-error>
+        </mat-form-field>
+
+        <!-- Password field -->
+        <mat-form-field appearance="outline" class="full-width password-field">
+          <mat-label>Password</mat-label>
+          <mat-icon matPrefix>lock</mat-icon>
+          <input matInput [type]="showPassword ? 'text' : 'password'" formControlName="password" autocomplete="current-password" placeholder="Enter password" />
+          <button mat-icon-button matSuffix type="button" (click)="showPassword = !showPassword" [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'">
+            <mat-icon>{{ showPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+          <mat-error *ngIf="loginForm.get('password')?.hasError('required')">Password is required</mat-error>
+        </mat-form-field>
+
+        <!-- Remember Me & Forgot Password -->
+        <div class="login-controls">
+          <mat-checkbox [(ngModel)]="rememberMe" [ngModelOptions]="{standalone: true}" name="rememberMe" class="remember-me">Remember Me</mat-checkbox>
+          <a class="forgot-link" routerLink="/forgot-password">Forgot Password</a>
+        </div>
+
+        <div class="error-message" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+        <!-- Login Button -->
+        <button mat-raised-button type="submit" [disabled]="loading" class="login-button">
+          {{ loading ? 'Signing in...' : 'Login' }}
+        </button>
+      </form>
+    </mat-card>
+  </div>
+</div>

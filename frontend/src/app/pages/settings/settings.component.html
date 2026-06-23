@@ -1,0 +1,49 @@
+<div class="settings-shell">
+  <section class="settings-header">
+    <div>
+      <h2>Settings</h2>
+      <p>Configure your dashboard defaults, notifications, and workflow preferences.</p>
+    </div>
+    <button mat-raised-button color="primary" [disabled]="savingSettings || loadingSettings" (click)="saveSettings()">
+      <span *ngIf="!savingSettings">Save settings</span>
+      <span *ngIf="savingSettings">Saving...</span>
+    </button>
+  </section>
+
+  <div *ngIf="loadingSettings" class="loading-wrapper" style="display: flex; justify-content: center; padding: 40px;">
+    <mat-spinner [diameter]="40"></mat-spinner>
+  </div>
+
+  <div *ngIf="!loadingSettings" class="settings-grid">
+    <mat-card>
+      <h3>Workspace defaults</h3>
+      <mat-form-field appearance="fill">
+        <mat-label>Start page</mat-label>
+        <mat-select [(value)]="preferences.launchPage">
+          <mat-option value="dashboard">Dashboard</mat-option>
+          <mat-option value="vendors">Vendors</mat-option>
+          <mat-option value="gatepasses">Gatepasses</mat-option>
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field appearance="fill">
+        <mat-label>Notification preference</mat-label>
+        <mat-select [(value)]="preferences.notifications">
+          <mat-option value="all">All alerts</mat-option>
+          <mat-option value="critical">Critical only</mat-option>
+          <mat-option value="none">None</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </mat-card>
+
+    <mat-card>
+      <h3>Workflow behavior</h3>
+      <div class="setting-item">
+        <span>Auto refresh dashboard</span>
+        <button mat-stroked-button color="primary" (click)="preferences.autoRefresh = !preferences.autoRefresh">
+          {{ preferences.autoRefresh ? 'Enabled' : 'Disabled' }}
+        </button>
+      </div>
+      <p class="setting-note">When enabled, the dashboard will automatically refresh metrics during active sessions.</p>
+    </mat-card>
+  </div>
+</div>

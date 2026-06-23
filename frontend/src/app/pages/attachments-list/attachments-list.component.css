@@ -1,0 +1,15 @@
+.spinner-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+}
+
+.file-upload-container {
+  transition: all 0.2s ease-in-out;
+}
+
+.file-upload-container:hover {
+  border-color: var(--primary) !important;
+  background: rgba(244, 180, 0, 0.02) !important;
+}

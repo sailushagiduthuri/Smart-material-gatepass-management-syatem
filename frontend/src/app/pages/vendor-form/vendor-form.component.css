@@ -1,0 +1,34 @@
+.vendor-form-shell {
+  padding: 24px;
+}
+
+.vendor-form-shell mat-card {
+  border-radius: 16px;
+  border: 1px solid rgba(16,24,40,0.04);
+}
+
+.row-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.actions {
+  margin-top: 20px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.error {
+  margin-top: 12px;
+  color: #d32f2f;
+  font-weight: 600;
+}
+
+.mat-form-field-appearance-fill .mat-form-field-flex { background: #fff; border-radius: 10px; }
+.mat-form-field { color: var(--text-dark); }

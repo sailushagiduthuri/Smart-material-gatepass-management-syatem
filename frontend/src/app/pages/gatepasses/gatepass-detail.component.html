@@ -1,0 +1,36 @@
+<div class="gatepass-detail" *ngIf="gp; else emptyOrLoading">
+  <mat-card>
+    <mat-card-title>Gatepass {{ gp.gatepass_number }}</mat-card-title>
+    <mat-card-content>
+      <div class="grid">
+        <div>
+          <p><strong>Vendor:</strong> {{ gp.vendor_name }}</p>
+          <p><strong>Materials:</strong> {{ gp.material_summary }}</p>
+          <p><strong>Status:</strong> <span class="status-chip">{{ gp.entry_status || 'pending' }}</span></p>
+          <p *ngIf="gp.entry_time"><strong>Entry Time:</strong> {{ gp.entry_time | date:'medium' }}</p>
+          <p *ngIf="gp.exit_time"><strong>Exit Time:</strong> {{ gp.exit_time | date:'medium' }}</p>
+        </div>
+        <div class="qr-wrap">
+          <img *ngIf="qrDataUrl" [src]="qrDataUrl" alt="QR" />
+          <div class="qr-actions">
+            <button mat-stroked-button (click)="downloadPdf()">Download PDF</button>
+          </div>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>
+
+<ng-template #emptyOrLoading>
+  <div class="loading" *ngIf="loading">Loading gatepass...</div>
+  <div class="empty-state-container" *ngIf="!loading && errorMsg">
+    <mat-card class="empty-card">
+      <mat-card-content class="empty-content">
+        <mat-icon class="empty-icon">receipt_long</mat-icon>
+        <h3>No Gatepasses Available</h3>
+        <p>{{ errorMsg }}</p>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</ng-template>
+

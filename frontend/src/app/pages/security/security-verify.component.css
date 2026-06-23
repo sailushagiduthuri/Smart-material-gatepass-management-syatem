@@ -1,0 +1,171 @@
+.security-verify {
+  display: grid;
+  gap: 24px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.security-verify mat-card {
+  padding: 32px !important;
+  border-radius: var(--radius) !important;
+  background: var(--card-bg) !important;
+  border: 1px solid var(--card-border) !important;
+  box-shadow: var(--shadow-soft) !important;
+}
+
+.security-verify mat-card-title {
+  font-size: 1.4rem !important;
+  font-weight: 700 !important;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.security-verify p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin-bottom: 24px;
+}
+
+.scanner-area {
+  margin: 20px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 24px;
+  background: #F8FAFC;
+  border: 2px dashed #E2E8F0;
+  border-radius: 12px;
+}
+
+.scanner-area button {
+  background: #FFFFFF !important;
+  border: 1px solid #CBD5E1 !important;
+  color: var(--text-primary) !important;
+  font-weight: 600 !important;
+  border-radius: 8px !important;
+}
+
+.scanner-area button:hover {
+  background: #F1F5F9 !important;
+  border-color: #94A3B8 !important;
+}
+
+.full-width {
+  width: 100%;
+}
+
+textarea.mat-input-element {
+  color: var(--text-primary) !important;
+  font-family: monospace;
+  font-size: 0.9rem;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 24px;
+}
+
+.actions button {
+  min-width: 120px;
+  border-radius: 8px !important;
+  background: var(--primary) !important;
+  color: #FFFFFF !important;
+}
+
+.actions button:hover {
+  background: #E0A300 !important;
+}
+
+.message {
+  margin-top: 16px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: #F0FDF4;
+  border: 1px solid #DCFCE7;
+  color: #15803D;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-align: center;
+}
+
+.photo-upload-section {
+  margin: 20px 0;
+}
+
+.photo-upload-section label {
+  display: block;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+}
+
+.upload-box {
+  border: 2px dashed var(--card-border, #E2E8F0);
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.01);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 120px;
+}
+
+.upload-box:hover {
+  border-color: var(--primary, #FFB000);
+  background: rgba(255, 176, 0, 0.04);
+}
+
+.upload-box mat-icon {
+  font-size: 32px;
+  width: 32px;
+  height: 32px;
+  color: var(--text-secondary, #64748B);
+  margin-bottom: 8px;
+}
+
+.upload-box p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-secondary, #64748B);
+}
+
+.upload-box .file-name {
+  font-weight: 600;
+  color: var(--text-primary, #0F172A);
+  margin-top: 8px;
+}
+
+.upload-box .success-msg {
+  color: #10B981;
+  font-size: 0.8rem;
+  margin-top: 4px;
+}
+
+.error-msg {
+  color: #EF4444;
+  font-size: 0.8rem;
+  margin-top: 8px;
+}
+
+.spinner-ring {
+  display: inline-block;
+  width: 28px;
+  height: 28px;
+  border: 3px solid rgba(255, 176, 0, 0.2);
+  border-radius: 50%;
+  border-top-color: var(--primary, #FFB000);
+  animation: spin 1s linear infinite;
+  margin-bottom: 8px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

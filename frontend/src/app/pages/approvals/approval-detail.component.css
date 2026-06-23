@@ -1,0 +1,8 @@
+.approval-detail { padding: 18px }
+.timeline { display:flex; flex-direction:column; gap:12px }
+.step { display:flex; gap:12px; padding:12px; border-radius:10px; background:var(--card-bg); border: 1px solid rgba(16,24,40,0.04); color:var(--text-dark); }
+.meta { width: 180px }
+.time { color:var(--text-muted); font-size:0.85rem }
+.body .action { font-weight:700 }
+.body .comment { color:var(--text-muted); margin-top:6px }
+.status-chip { font-weight: 700 }

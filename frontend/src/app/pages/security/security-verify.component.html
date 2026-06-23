@@ -1,0 +1,48 @@
+<div class="security-verify">
+  <mat-card>
+    <mat-card-title>Security Verification</mat-card-title>
+    <mat-card-content>
+      <p>Use the camera-based scanner or enter/paste the gatepass number below to verify.</p>
+        <div class="scanner-area">
+          <button mat-button (click)="toggleScanner()">{{ scannerActive ? 'Stop Scanner' : 'Start Camera Scanner' }}</button>
+          <div id="qr-scanner" [style.display]="scannerActive ? 'block' : 'none'" style="width:320px;height:240px;margin-top:8px"></div>
+        </div>
+      <mat-form-field appearance="fill" class="full-width">
+        <mat-label>Gatepass Number</mat-label>
+        <input matInput [(ngModel)]="scanInput" placeholder="e.g. GP-OUT-2026-0001 or GP-IN-2026-0002" />
+      </mat-form-field>
+
+      <mat-form-field appearance="fill" class="full-width" style="margin-top: 8px; display: block;">
+        <mat-label>Load Quantity</mat-label>
+        <input matInput [(ngModel)]="loadQuantity" placeholder="e.g. 10 Tons, 500 Kg, 50 Nos, etc. (Optional)" />
+      </mat-form-field>
+
+      <!-- Photo Upload Section (Mandatory for verification) -->
+      <div class="photo-upload-section">
+        <label>Upload Verification Photo (Vehicle/Material)</label>
+        <input type="file" (change)="onFileSelected($event)" accept="image/*" #fileInput style="display:none" />
+        <div class="upload-box" (click)="fileInput.click()">
+          <div *ngIf="!photoUrl && !uploadingPhoto" class="upload-placeholder">
+            <mat-icon>camera_alt</mat-icon>
+            <p>Click to capture or upload verification photo</p>
+          </div>
+          <div *ngIf="uploadingPhoto" class="upload-loading">
+            <div class="spinner-ring"></div>
+            <p>Uploading photo...</p>
+          </div>
+          <div *ngIf="photoUrl" class="upload-success">
+            <mat-icon color="primary">check_circle</mat-icon>
+            <p class="file-name">{{ selectedFileName }}</p>
+            <p class="success-msg">Photo uploaded successfully!</p>
+          </div>
+        </div>
+        <div class="error-msg" *ngIf="uploadError">{{ uploadError }}</div>
+      </div>
+
+      <div class="actions">
+        <button mat-raised-button color="primary" (click)="verifyGatepassInput()" [disabled]="loading || !scanInput || !photoUrl || uploadingPhoto">Verify</button>
+      </div>
+      <div class="message" *ngIf="message">{{ message }}</div>
+    </mat-card-content>
+  </mat-card>
+</div>

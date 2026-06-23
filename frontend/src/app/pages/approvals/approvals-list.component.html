@@ -1,0 +1,29 @@
+<div class="approvals-list">
+  <div class="page-toolbar">
+    <div>
+      <h2>Approvals</h2>
+      <p>Review pending approvals, recommendations, and escalation actions.</p>
+    </div>
+  </div>
+
+  <section class="approval-grid" *ngIf="items.length; else empty">
+    <mat-card class="approval-card" *ngFor="let it of items" (click)="open(it)">
+      <div class="approval-card-content">
+        <div>
+          <div class="approval-title">{{ it.title || (it.type + ' #' + it.reference_id) }}</div>
+          <div class="approval-summary">{{ it.summary || it.description }}</div>
+        </div>
+
+        <div class="approval-meta">
+          <mat-chip color="primary" selected>{{ it.priority || 'Normal' }}</mat-chip>
+          <span class="approval-owner">{{ it.created_by_name }}</span>
+          <span class="status-chip {{ it.status }}">{{ it.status }}</span>
+        </div>
+      </div>
+    </mat-card>
+  </section>
+
+  <ng-template #empty>
+    <div class="empty-state">No pending approvals.</div>
+  </ng-template>
+</div>

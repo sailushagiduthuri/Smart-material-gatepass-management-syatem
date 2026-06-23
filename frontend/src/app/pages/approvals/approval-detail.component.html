@@ -1,0 +1,29 @@
+<div class="approval-detail" *ngIf="item; else loadingT">
+  <mat-card class="page-card">
+    <mat-card-title>Approval - {{ item.title || item.type }}</mat-card-title>
+    <mat-card-content>
+      <div class="timeline">
+        <div *ngFor="let step of item.history || []" class="step">
+          <div class="meta">
+            <strong>{{ step.action_by_name }}</strong>
+            <div class="time">{{ step.created_at | date:'medium' }}</div>
+          </div>
+          <div class="body">
+            <div class="action">{{ step.action }}</div>
+            <div class="comment">{{ step.comment || '—' }}</div>
+          </div>
+        </div>
+      </div>
+    </mat-card-content>
+    <mat-card-actions>
+      <button mat-stroked-button (click)="back()">Back</button>
+      <button mat-raised-button color="primary" (click)="act('recommend')">Recommend</button>
+      <button mat-raised-button color="accent" (click)="act('approve')">Approve</button>
+      <button mat-raised-button color="warn" (click)="act('reject')">Reject</button>
+    </mat-card-actions>
+  </mat-card>
+</div>
+
+<ng-template #loadingT>
+  <div class="loading">Loading approval...</div>
+</ng-template>

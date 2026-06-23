@@ -1,0 +1,96 @@
+<div class="profile-shell">
+  <section class="profile-header">
+    <div>
+      <h2>Profile</h2>
+      <p>Manage your account and contact details for the BHEL HPVP gatepass workflow.</p>
+    </div>
+    <button mat-stroked-button color="primary" (click)="authService.logout()">Sign out</button>
+  </section>
+
+  <div *ngIf="loadingProfile" class="loading-wrapper" style="display: flex; justify-content: center; padding: 40px;">
+    <mat-spinner [diameter]="40"></mat-spinner>
+  </div>
+
+  <div *ngIf="!loadingProfile && userProfile">
+    <mat-card>
+      <div class="profile-grid">
+        <div class="profile-detail">
+          <span class="label">Name</span>
+          <strong>{{ userProfile.name || 'N/A' }}</strong>
+        </div>
+        <div class="profile-detail">
+          <span class="label">Username</span>
+          <strong>{{ userProfile.username || 'N/A' }}</strong>
+        </div>
+        <div class="profile-detail">
+          <span class="label">Email</span>
+          <strong>{{ userProfile.email || 'Not configured' }}</strong>
+        </div>
+        <div class="profile-detail">
+          <span class="label">Role</span>
+          <strong>{{ userProfile.role || 'N/A' }}</strong>
+        </div>
+        <div class="profile-detail large">
+          <span class="label">Department</span>
+          <strong>{{ userProfile.department || 'Not configured' }}</strong>
+        </div>
+      </div>
+    </mat-card>
+
+    <div *ngIf="twoFaSuccess" class="alert-message success" style="margin-top: 15px; padding: 12px; background-color: #d4edda; color: #155724; border-radius: 4px; border: 1px solid #c3e6cb;">
+      {{ twoFaSuccess }}
+    </div>
+
+    <mat-card class="profile-actions" style="margin-top: 24px;">
+      <h3>Security & access</h3>
+      <p>For security changes, request an administrator update from the central BHEL IT team.</p>
+      
+      <div class="action-buttons">
+        <button mat-flat-button color="primary" (click)="togglePasswordForm()">
+          {{ showPasswordForm ? 'Cancel Password Change' : 'Change password' }}
+        </button>
+        <button mat-flat-button color="accent" [disabled]="twoFaLoading" (click)="toggle2FA()">
+          <span *ngIf="!twoFaLoading">{{ userProfile.two_factor_enabled === 1 ? 'Disable 2-step auth' : 'Enable 2-step auth' }}</span>
+          <span *ngIf="twoFaLoading">Processing...</span>
+        </button>
+      </div>
+
+      <!-- Change Password Form -->
+      <div *ngIf="showPasswordForm" class="password-form-wrapper" style="margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--card-border);">
+        <h4 style="margin: 0 0 16px; color: var(--text-primary); font-weight: 600;">Change Password</h4>
+        <div class="password-fields" style="display: flex; flex-direction: column; gap: 16px; max-width: 400px;">
+          <mat-form-field appearance="fill">
+            <mat-label>Current Password</mat-label>
+            <input matInput type="password" [(ngModel)]="currentPassword" placeholder="Enter current password">
+          </mat-form-field>
+
+          <mat-form-field appearance="fill">
+            <mat-label>New Password</mat-label>
+            <input matInput type="password" [(ngModel)]="newPassword" placeholder="Enter new password (min 8 chars)">
+          </mat-form-field>
+
+          <mat-form-field appearance="fill">
+            <mat-label>Confirm New Password</mat-label>
+            <input matInput type="password" [(ngModel)]="confirmPassword" placeholder="Confirm new password">
+          </mat-form-field>
+
+          <div *ngIf="passwordError" class="alert-message error" style="padding: 10px; background-color: #f8d7da; color: #721c24; border-radius: 4px; border: 1px solid #f5c6cb;">
+            {{ passwordError }}
+          </div>
+
+          <div *ngIf="passwordSuccess" class="alert-message success" style="padding: 10px; background-color: #d4edda; color: #155724; border-radius: 4px; border: 1px solid #c3e6cb;">
+            {{ passwordSuccess }}
+          </div>
+
+          <div class="form-actions" style="display: flex; gap: 12px; margin-top: 8px;">
+            <button mat-raised-button color="primary" [disabled]="submittingPassword" (click)="changePassword()">
+              <span *ngIf="!submittingPassword">Update Password</span>
+              <span *ngIf="submittingPassword">Updating...</span>
+            </button>
+            <button mat-stroked-button (click)="togglePasswordForm()">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </mat-card>
+  </div>
+</div>

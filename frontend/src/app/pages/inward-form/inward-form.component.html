@@ -1,0 +1,92 @@
+<mat-card>
+  <mat-card-title>New Inward Request</mat-card-title>
+  <mat-card-content>
+    <form [formGroup]="inwardForm" (ngSubmit)="submit()">
+      <div class="form-grid">
+        <mat-form-field appearance="outline">
+          <mat-label>Vendor</mat-label>
+          <mat-select formControlName="vendor_id">
+            <mat-option *ngFor="let vendor of vendors" [value]="vendor.id">{{ vendor.name }}</mat-option>
+          </mat-select>
+          <mat-error *ngIf="inwardForm.get('vendor_id')?.hasError('required')">Vendor is required</mat-error>
+        </mat-form-field>
+
+        <!-- Material Name as Dropdown of Options -->
+        <mat-form-field appearance="outline" *ngIf="!isCustomMaterial">
+          <mat-label>Material Name</mat-label>
+          <mat-select formControlName="material_name" (selectionChange)="onMaterialChange($event.value)">
+            <mat-option *ngFor="let option of presetMaterials" [value]="option.name">
+              {{ option.name }}
+            </mat-option>
+            <mat-option value="Custom...">-- Enter Custom Material --</mat-option>
+          </mat-select>
+          <mat-error *ngIf="inwardForm.get('material_name')?.hasError('required')">Material name is required</mat-error>
+        </mat-form-field>
+
+        <!-- Custom Material Name Input -->
+        <div class="custom-material-group" *ngIf="isCustomMaterial" style="display: flex; gap: 8px; align-items: center;">
+          <mat-form-field appearance="outline" style="flex: 1;">
+            <mat-label>Material Name (Custom)</mat-label>
+            <input matInput formControlName="material_name" placeholder="Enter material name" />
+            <mat-error *ngIf="inwardForm.get('material_name')?.hasError('required')">Material name is required</mat-error>
+          </mat-form-field>
+          <button mat-icon-button type="button" color="primary" (click)="resetToOptions()" title="Choose from options" style="margin-bottom: 20px;">
+            <mat-icon>list</mat-icon>
+          </button>
+        </div>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Material Code</mat-label>
+          <input matInput formControlName="material_code" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Quantity</mat-label>
+          <input matInput type="number" formControlName="quantity" />
+          <mat-error *ngIf="inwardForm.get('quantity')?.hasError('required')">Quantity is required</mat-error>
+          <mat-error *ngIf="inwardForm.get('quantity')?.hasError('min')">Quantity must be greater than 0</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Unit</mat-label>
+          <mat-select formControlName="unit">
+            <mat-option value="Nos">Nos</mat-option>
+            <mat-option value="Kg">Kg</mat-option>
+            <mat-option value="Mtr">Mtr</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Vehicle Number</mat-label>
+          <input matInput formControlName="vehicle_number" />
+          <mat-error *ngIf="inwardForm.get('vehicle_number')?.hasError('required')">Vehicle number is required</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Finished Item Details</mat-label>
+          <textarea matInput formControlName="finished_item_details"></textarea>
+          <mat-error *ngIf="inwardForm.get('finished_item_details')?.hasError('required')">Item details are required</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Reference Gatepass Number</mat-label>
+          <input matInput formControlName="reference_gatepass_number" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Return Date</mat-label>
+          <input matInput type="date" formControlName="return_date" />
+        </mat-form-field>
+      </div>
+
+      <div class="actions">
+        <button mat-stroked-button type="button" (click)="cancel()">Cancel</button>
+        <button mat-flat-button color="primary" type="submit" [disabled]="inwardForm.invalid || loading">
+          {{ loading ? 'Submitting...' : 'Submit Request' }}
+        </button>
+      </div>
+
+      <mat-error *ngIf="error">{{ error }}</mat-error>
+    </form>
+  </mat-card-content>
+</mat-card>

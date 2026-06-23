@@ -1,0 +1,366 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
+@import '@angular/material/prebuilt-themes/deeppurple-amber.css';
+
+:root {
+  color-scheme: light;
+  --bg: #F8FAFC;
+  --page-bg: #F8FAFC;
+  --sidebar-bg: #0F172A;
+  --topbar-bg: #FFFFFF;
+  
+  /* Brand Accents - Rich BHEL Amber Gold & Royal Blue */
+  --primary: #F4B400;
+  --primary-glow: rgba(244, 180, 0, 0.1);
+  --secondary: #2563EB;
+  --secondary-glow: rgba(37, 99, 235, 0.1);
+  
+  /* Surfaces */
+  --card-bg: #FFFFFF;
+  --card-border: #E2E8F0;
+  --card-border-hover: #F4B400;
+  
+  /* Text Colors */
+  --text-dark: #1E293B;
+  --text: #1E293B;
+  --text-primary: #1E293B;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+  --text-on-dark: #FFFFFF;
+  
+  /* Standard status colors */
+  --success: #10B981;
+  --danger: #EF4444;
+  --warning: #F59E0B;
+  
+  --radius: 12px;
+  --shadow-soft: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03), 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+  --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  min-height: 100vh;
+  font-family: 'Inter', 'Outfit', sans-serif;
+  background-color: var(--bg);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+/* Custom Scrollbar for premium feel */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.02);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 99px;
+  border: 2px solid var(--bg);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+/* Base Headings & Labels */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Outfit', sans-serif;
+  color: var(--text-primary);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Restrict global color overrides so they do not target spans inside buttons/menus */
+p, label, td {
+  color: var(--text-secondary);
+}
+
+/* Layout structural overrides */
+.shell-container {
+  min-height: 100vh;
+  background: var(--bg) !important;
+}
+
+.shell-sidenav {
+  width: 260px !important;
+  background: var(--sidebar-bg) !important;
+  border-right: none !important;
+}
+
+.shell-main {
+  flex: 1;
+  padding: 24px 32px 32px !important;
+  width: 100% !important;
+  max-width: 1400px !important;
+  margin: 0 auto !important;
+  background: transparent !important;
+}
+
+/* Global Content Card Style */
+.mat-card, .page-card, .table-card {
+  background: var(--card-bg) !important;
+  border: 1px solid var(--card-border) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: var(--shadow-soft) !important;
+  padding: 24px !important;
+  color: var(--text-primary) !important;
+  transition: var(--transition) !important;
+}
+
+.mat-card:hover, .page-card:hover {
+  border-color: var(--card-border-hover) !important;
+  box-shadow: 0 10px 25px rgba(244, 180, 0, 0.05), var(--shadow-soft) !important;
+}
+
+/* Typography elements in cards */
+.mat-card-title, .mat-card-subtitle, .mat-card-content {
+  color: var(--text-primary) !important;
+}
+
+/* Inputs & Form Fields Overrides */
+.mat-form-field {
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.mat-form-field-appearance-fill .mat-form-field-flex {
+  background: #F1F5F9 !important;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px !important;
+  transition: var(--transition);
+}
+
+.mat-form-field-appearance-fill.mat-focused .mat-form-field-flex {
+  background: #FFFFFF !important;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(244, 180, 0, 0.15);
+}
+
+.mat-form-field-appearance-outline .mat-form-field-outline {
+  color: #CBD5E1 !important;
+}
+
+.mat-form-field-appearance-outline.mat-focused .mat-form-field-outline-thick {
+  color: var(--primary) !important;
+}
+
+.mat-input-element {
+  color: var(--text-primary) !important;
+  caret-color: var(--primary) !important;
+}
+
+.mat-form-field-label, .mat-hint {
+  color: var(--text-secondary) !important;
+}
+
+.mat-form-field.mat-focused .mat-form-field-label {
+  color: var(--primary) !important;
+}
+
+.mat-select-value-text, .mat-select-arrow {
+  color: var(--text-primary) !important;
+}
+
+.mat-select-panel {
+  background: #FFFFFF !important;
+  border: 1px solid #E2E8F0 !important;
+  border-radius: 8px !important;
+}
+
+.mat-option {
+  color: var(--text-primary) !important;
+}
+
+.mat-option:hover:not(.mat-option-disabled),
+.mat-option.mat-selected:not(.mat-option-disabled) {
+  background: rgba(244, 180, 0, 0.08) !important;
+  color: var(--text-primary) !important;
+}
+
+/* Beautiful custom status chips */
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 14px;
+  border-radius: 99px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: var(--transition);
+}
+
+.status-chip.pending {
+  color: #D97706;
+  background: #FEF3C7 !important;
+  border: 1px solid #FDE68A;
+}
+
+.status-chip.approved, .status-chip.completed {
+  color: #15803D;
+  background: #DCFCE7 !important;
+  border: 1px solid #BBF7D0;
+}
+
+.status-chip.rejected {
+  color: #B91C1C;
+  background: #FEE2E2 !important;
+  border: 1px solid #FECACA;
+}
+
+.status-chip.recommended {
+  color: #1D4ED8;
+  background: #DBEAFE !important;
+  border: 1px solid #BFDBFE;
+}
+
+.status-chip.security_verified {
+  color: #6D28D9;
+  background: #F3E8FF !important;
+  border: 1px solid #E9D5FF;
+}
+
+/* Elevated Table styling */
+table.mat-table {
+  background: transparent !important;
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.mat-header-row {
+  background: #F8FAFC !important;
+}
+
+.mat-header-cell {
+  color: var(--text-secondary) !important;
+  font-family: 'Outfit', sans-serif !important;
+  font-weight: 700 !important;
+  font-size: 0.82rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid #E2E8F0 !important;
+  padding: 16px !important;
+}
+
+.mat-row {
+  transition: var(--transition);
+}
+
+.mat-row:hover {
+  background: #F8FAFC !important;
+}
+
+.mat-cell {
+  color: var(--text-primary) !important;
+  border-bottom: 1px solid #E2E8F0 !important;
+  padding: 16px !important;
+  font-size: 0.88rem !important;
+}
+
+/* Buttons visual overhaul (MDC and non-MDC compatible) */
+button.mat-mdc-raised-button,
+button.mat-mdc-flat-button,
+button.mat-mdc-unelevated-button,
+button.mat-mdc-outlined-button,
+button.mat-mdc-button,
+button.mat-raised-button,
+button.mat-flat-button,
+button.mat-stroked-button {
+  border-radius: 8px !important;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em;
+  padding: 8px 18px !important;
+  transition: var(--transition) !important;
+  text-transform: none !important;
+}
+
+button.mat-mdc-raised-button:hover,
+button.mat-mdc-flat-button:hover,
+button.mat-mdc-unelevated-button:hover,
+button.mat-mdc-outlined-button:hover,
+button.mat-raised-button:hover,
+button.mat-flat-button:hover,
+button.mat-stroked-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(244, 180, 0, 0.15) !important;
+}
+
+/* Primary buttons styling with white text */
+button.mat-mdc-raised-button.mat-primary,
+button.mat-mdc-flat-button.mat-primary,
+button.mat-mdc-unelevated-button.mat-primary,
+button.mat-raised-button.mat-primary,
+button.mat-flat-button.mat-primary {
+  background: var(--primary) !important;
+  color: #FFFFFF !important;
+  
+  ::ng-deep .mdc-button__label {
+    color: #FFFFFF !important;
+  }
+}
+
+/* Accent/secondary buttons styling with white text */
+button.mat-mdc-raised-button.mat-accent,
+button.mat-mdc-flat-button.mat-accent,
+button.mat-mdc-unelevated-button.mat-accent,
+button.mat-raised-button.mat-accent,
+button.mat-flat-button.mat-accent {
+  background: var(--secondary) !important;
+  color: #FFFFFF !important;
+  
+  ::ng-deep .mdc-button__label {
+    color: #FFFFFF !important;
+  }
+}
+
+button.mat-mdc-outlined-button,
+button.mat-stroked-button {
+  border: 1px solid #CBD5E1 !important;
+  color: var(--text-primary) !important;
+}
+
+button.mat-mdc-outlined-button:hover,
+button.mat-stroked-button:hover {
+  border-color: var(--primary) !important;
+  background: rgba(244, 180, 0, 0.04) !important;
+}
+
+/* Material Paginator overrides */
+.mat-paginator {
+  background: transparent !important;
+  color: var(--text-secondary) !important;
+  border-top: 1px solid #E2E8F0 !important;
+}
+
+.mat-paginator-page-size-select {
+  background: #F1F5F9 !important;
+}
+
+/* Empty State Styling */
+.empty-state {
+  padding: 48px 24px;
+  text-align: center;
+  color: var(--text-muted) !important;
+  font-size: 0.95rem;
+}
+
+/* Utility details */
+mat-divider {
+  border-top-color: #E2E8F0 !important;
+}
+
+::selection {
+  background: rgba(244, 180, 0, 0.2);
+  color: var(--text-primary);
+}

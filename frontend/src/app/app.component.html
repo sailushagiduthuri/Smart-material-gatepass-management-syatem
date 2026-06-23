@@ -1,0 +1,7 @@
+<ng-container *ngIf="authService.isAuthenticated(); else guestLayout">
+  <app-shell></app-shell>
+</ng-container>
+
+<ng-template #guestLayout>
+  <router-outlet></router-outlet>
+</ng-template>

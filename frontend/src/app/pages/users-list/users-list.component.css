@@ -1,0 +1,22 @@
+.role-badge {
+  display: inline-block;
+}
+
+.spinner-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+}
+
+.status-chip.active {
+  color: #15803D;
+  background: #DCFCE7 !important;
+  border: 1px solid #BBF7D0;
+}
+
+.status-chip.inactive {
+  color: #B91C1C;
+  background: #FEE2E2 !important;
+  border: 1px solid #FECACA;
+}

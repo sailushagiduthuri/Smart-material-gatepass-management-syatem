@@ -1,0 +1,15 @@
+<mat-sidenav-container class="shell-container">
+  <mat-sidenav #sidenav class="shell-sidenav" [disableClose]="!isMobile" [(opened)]="drawerOpened" [mode]="isMobile ? 'over' : 'side'">
+    <app-sidebar [isMobile]="isMobile" (navigate)="closeSidenav()"></app-sidebar>
+  </mat-sidenav>
+
+  <mat-sidenav-content class="shell-content">
+    <app-topbar [isMobile]="isMobile" (menuToggle)="sidenav.toggle()"></app-topbar>
+    <main class="shell-main">
+      <section class="page-wrapper">
+        <router-outlet></router-outlet>
+      </section>
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>
+

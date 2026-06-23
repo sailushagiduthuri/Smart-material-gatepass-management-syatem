@@ -1,0 +1,28 @@
+<div class="gatepass-list">
+  <div class="page-toolbar">
+    <div>
+      <h2>Gatepasses</h2>
+      <p>Monitor generated gatepasses and entry/exit status.</p>
+    </div>
+  </div>
+
+  <section class="gatepass-grid" *ngIf="items.length; else empty">
+    <mat-card class="gatepass-card" *ngFor="let gp of items" (click)="open(gp.id)">
+      <div class="card-head">
+        <div>
+          <div class="card-title">{{ gp.gatepass_number }}</div>
+          <div class="card-subtitle">{{ gp.vendor_name }}</div>
+        </div>
+        <span class="status-chip {{ gp.status }}">{{ gp.status || 'Unknown' }}</span>
+      </div>
+      <div class="card-body">
+        <div>{{ gp.material_summary || 'No material summary available' }}</div>
+        <div class="small-text">Issued: {{ gp.created_at | date:'mediumDate' }}</div>
+      </div>
+    </mat-card>
+  </section>
+
+  <ng-template #empty>
+    <div class="empty-state">No gatepasses to display.</div>
+  </ng-template>
+</div>

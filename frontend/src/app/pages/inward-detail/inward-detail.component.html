@@ -1,0 +1,101 @@
+<div class="inward-detail-shell" *ngIf="request; else loadingTemplate">
+  <mat-card class="page-card">
+    <mat-card-title>Inward Request Details</mat-card-title>
+    <mat-card-content>
+      <div class="details-grid">
+        <div><strong>Vendor:</strong> {{ request.vendor_name }}</div>
+        <div><strong>Material:</strong> {{ request.material_name }}</div>
+        <div><strong>Code:</strong> {{ request.material_code || 'N/A' }}</div>
+        <div><strong>Quantity:</strong> {{ request.quantity }} {{ request.unit || 'Nos' }}</div>
+        <div><strong>Vehicle:</strong> {{ request.vehicle_number }}</div>
+        <div><strong>Status:</strong> <span class="status-chip">{{ request.status }}</span></div>
+        <div><strong>Approval Stage:</strong> <span class="status-chip">{{ request.approval_stage }}</span></div>
+        <div><strong>Created By:</strong> {{ request.created_by_name }}</div>
+        <div><strong>Reference Gatepass:</strong> {{ request.reference_gatepass_number || 'N/A' }}</div>
+        <div><strong>Return Date:</strong> {{ request.return_date || 'N/A' }}</div>
+      </div>
+
+      <div class="section">
+        <h3>Finished Item Details</h3>
+        <p>{{ request.finished_item_details }}</p>
+      </div>
+
+      <div class="actions" *ngIf="canRecommend() || canApprove() || canReject()">
+        <button mat-raised-button color="primary" *ngIf="canRecommend()" (click)="handleAction('recommend')">Recommend</button>
+        <button mat-raised-button color="accent" *ngIf="canApprove()" (click)="handleAction('approve')">Approve</button>
+        <button mat-raised-button color="warn" *ngIf="canReject()" (click)="handleAction('reject')">Reject</button>
+      </div>
+
+      <div class="section" *ngIf="request?.status === 'approved' || request?.gatepass">
+        <h3>Gate Pass</h3>
+        <p *ngIf="request.gatepass"><strong>Gate Pass Number:</strong> {{ request.gatepass.gatepass_number }}</p>
+        <button mat-raised-button color="primary" *ngIf="canGenerateGatepass()" (click)="generateGatepass()">Generate Gate Pass</button>
+        <button mat-raised-button color="accent" *ngIf="request.gatepass" (click)="downloadGatepass()">Download Gate Pass PDF</button>
+
+        <div class="gatepass-status" *ngIf="request.gatepass">
+          <p><strong>Entry Status:</strong> {{ request.gatepass.entry_status || 'pending' }}</p>
+          <p *ngIf="request.gatepass.entry_time"><strong>Entry Time:</strong> {{ request.gatepass.entry_time | date:'medium' }}</p>
+          <p *ngIf="request.gatepass.exit_time"><strong>Exit Time:</strong> {{ request.gatepass.exit_time | date:'medium' }}</p>
+          <button mat-raised-button color="warn" *ngIf="canVerifyGatepass()" (click)="verifyGatepass()">Verify at Security</button>
+          <button mat-raised-button color="primary" *ngIf="canMarkEntry()" (click)="markEntry()">Mark Entry</button>
+          <button mat-raised-button color="accent" *ngIf="canMarkExit()" (click)="markExit()">Mark Exit</button>
+
+          <!-- Security Verification Photo Section -->
+          <div class="verification-photo-section" *ngIf="request.gatepass.verification_photo && ['Admin', 'OS Executive', 'Section Head'].includes(userRole)">
+            <h4 style="margin-top: 16px; margin-bottom: 8px; font-weight: 600;">Security Verification Photo</h4>
+            <div class="photo-box">
+              <img [src]="apiUrl + '/' + request.gatepass.verification_photo" alt="Security Verification Photo" style="max-width: 100%; max-height: 250px; border-radius: 8px; border: 1px solid var(--card-border, #E2E8F0);" />
+            </div>
+            <p class="meta-info" style="font-size: 0.85rem; color: var(--text-secondary, #64748B); margin-top: 6px; margin-bottom: 0;">
+              Verified by: <strong>{{ request.gatepass.verified_by_name || 'Security Officer' }}</strong> on {{ request.gatepass.verified_at | date:'medium' }}
+            </p>
+            <p class="load-quantity-info" *ngIf="request.gatepass.verification_load_quantity" style="font-size: 0.85rem; margin-top: 4px; margin-bottom: 0; color: #1e3a8a;">
+              Load Quantity: <strong>{{ request.gatepass.verification_load_quantity }}</strong>
+            </p>
+            <p class="remarks-info" *ngIf="request.gatepass.verification_remarks" style="font-size: 0.85rem; margin-top: 4px; margin-bottom: 0; font-style: italic;">
+              Remarks: "{{ request.gatepass.verification_remarks }}"
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>Approval History</h3>
+        <table mat-table [dataSource]="request.approvals || []" class="mat-elevation-z1">
+          <ng-container matColumnDef="action_stage">
+            <th mat-header-cell *matHeaderCellDef>Stage</th>
+            <td mat-cell *matCellDef="let item">{{ item.action_stage }}</td>
+          </ng-container>
+          <ng-container matColumnDef="action">
+            <th mat-header-cell *matHeaderCellDef>Action</th>
+            <td mat-cell *matCellDef="let item">{{ item.action }}</td>
+          </ng-container>
+          <ng-container matColumnDef="action_by_name">
+            <th mat-header-cell *matHeaderCellDef>By</th>
+            <td mat-cell *matCellDef="let item">{{ item.action_by_name }}</td>
+          </ng-container>
+          <ng-container matColumnDef="comment">
+            <th mat-header-cell *matHeaderCellDef>Comment</th>
+            <td mat-cell *matCellDef="let item">{{ item.comment || '—' }}</td>
+          </ng-container>
+          <ng-container matColumnDef="created_at">
+            <th mat-header-cell *matHeaderCellDef>Date</th>
+            <td mat-cell *matCellDef="let item">{{ item.created_at | date:'medium' }}</td>
+          </ng-container>
+          <tr mat-header-row *matHeaderRowDef="['action_stage', 'action', 'action_by_name', 'comment', 'created_at']"></tr>
+          <tr mat-row *matRowDef="let row; columns: ['action_stage', 'action', 'action_by_name', 'comment', 'created_at'];"></tr>
+        </table>
+      </div>
+    </mat-card-content>
+    <mat-card-actions>
+      <button mat-stroked-button (click)="back()">Back to list</button>
+    </mat-card-actions>
+    <div class="error" *ngIf="error">{{ error }}</div>
+  </mat-card>
+</div>
+
+<ng-template #loadingTemplate>
+  <div class="loading-state">
+    <p>Loading inward request details...</p>
+  </div>
+</ng-template>

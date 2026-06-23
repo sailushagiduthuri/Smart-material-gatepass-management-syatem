@@ -1,0 +1,781 @@
+{
+  "info": {
+    "name": "BHEL-HPVP Gatepass Complete System API",
+    "description": "Comprehensive Postman collection containing all API endpoints for the BHEL-HPVP Smart Material Gatepass Management System, including Users, Roles, Permissions, Role-Permissions, Notifications, Attachments, Authentication, Vendors, Outward/Inward requests, Gatepasses, Reports, and System logs.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:5050/api/v1" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Authentication",
+      "item": [
+        {
+          "name": "Login - Admin",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"admin123\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/auth/login" }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200', function() { pm.response.to.have.status(200); });",
+                  "var json = pm.response.json();",
+                  "if (json && json.data && json.data.token) { pm.environment.set('token', json.data.token); pm.collectionVariables.set('token', json.data.token); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login - Vendor",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"vendor1\",\n  \"password\": \"vendor123\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/auth/login" }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200', function() { pm.response.to.have.status(200); });",
+                  "var json = pm.response.json();",
+                  "if (json && json.data && json.data.token) { pm.environment.set('token', json.data.token); pm.collectionVariables.set('token', json.data.token); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Self Register Vendor",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"vendor.new\",\n  \"email\": \"newvendor@example.com\",\n  \"password\": \"Password@123\",\n  \"role\": \"Vendor\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/auth/register" }
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": { "raw": "{{base_url}}/auth/logout" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Users Module",
+      "item": [
+        {
+          "name": "Get All Users",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ],
+            "url": { "raw": "{{base_url}}/users?page=1&limit=10&search=" }
+          }
+        },
+        {
+          "name": "Get User By ID",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ],
+            "url": { "raw": "{{base_url}}/users/1" }
+          }
+        },
+        {
+          "name": "Create User",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"security.user\",\n  \"email\": \"security@bhel.com\",\n  \"password\": \"Security123\",\n  \"role_id\": 5\n}"
+            },
+            "url": { "raw": "{{base_url}}/users" }
+          }
+        },
+        {
+          "name": "Update User",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"newadmin@bhel.com\",\n  \"status\": \"active\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/users/1" }
+          }
+        },
+        {
+          "name": "Delete User",
+          "request": {
+            "method": "DELETE",
+            "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ],
+            "url": { "raw": "{{base_url}}/users/1" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Roles Module",
+      "item": [
+        {
+          "name": "Get Roles",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ],
+            "url": { "raw": "{{base_url}}/roles" }
+          }
+        },
+        {
+          "name": "Create Role",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Security Officer\",\n  \"description\": \"Can verify gatepasses\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/roles" }
+          }
+        },
+        {
+          "name": "Update Role",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Senior Security Officer\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/roles/5" }
+          }
+        },
+        {
+          "name": "Delete Role",
+          "request": {
+            "method": "DELETE",
+            "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ],
+            "url": { "raw": "{{base_url}}/roles/5" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Permissions Module",
+      "item": [
+        {
+          "name": "Get Permissions",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ],
+            "url": { "raw": "{{base_url}}/permissions" }
+          }
+        },
+        {
+          "name": "Create Permission",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"permission_name\": \"approve_outward\",\n  \"description\": \"Approve outward requests\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/permissions" }
+          }
+        },
+        {
+          "name": "Update Permission",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"permission_name\": \"approve_inward\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/permissions/1" }
+          }
+        },
+        {
+          "name": "Delete Permission",
+          "request": {
+            "method": "DELETE",
+            "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ],
+            "url": { "raw": "{{base_url}}/permissions/1" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Role Permissions Module",
+      "item": [
+        {
+          "name": "Assign Permission To Role",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"role_id\": 5,\n  \"permission_id\": 2\n}"
+            },
+            "url": { "raw": "{{base_url}}/role-permissions" }
+          }
+        },
+        {
+          "name": "Get Role Permissions",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ],
+            "url": { "raw": "{{base_url}}/role-permissions" }
+          }
+        },
+        {
+          "name": "Remove Permission",
+          "request": {
+            "method": "DELETE",
+            "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ],
+            "url": { "raw": "{{base_url}}/role-permissions/1" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Notifications Module",
+      "item": [
+        {
+          "name": "Get Notifications",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ],
+            "url": { "raw": "{{base_url}}/notifications" }
+          }
+        },
+        {
+          "name": "Get Notification",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ],
+            "url": { "raw": "{{base_url}}/notifications/1" }
+          }
+        },
+        {
+          "name": "Create Notification",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": 3,\n  \"title\": \"New Gatepass\",\n  \"message\": \"Gatepass generated successfully\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/notifications" }
+          }
+        },
+        {
+          "name": "Mark As Read",
+          "request": {
+            "method": "PUT",
+            "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ],
+            "url": { "raw": "{{base_url}}/notifications/1/read" }
+          }
+        },
+        {
+          "name": "Delete Notification",
+          "request": {
+            "method": "DELETE",
+            "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ],
+            "url": { "raw": "{{base_url}}/notifications/1" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. Attachments Module",
+      "item": [
+        {
+          "name": "Get All Attachments",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ],
+            "url": { "raw": "{{base_url}}/attachments" }
+          }
+        },
+        {
+          "name": "Get Attachment By ID",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ],
+            "url": { "raw": "{{base_url}}/attachments/1" }
+          }
+        },
+        {
+          "name": "Upload Attachment",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "file", "type": "file", "src": [] },
+                { "key": "request_id", "value": "1", "type": "text" },
+                { "key": "request_type", "value": "outward", "type": "text" }
+              ]
+            },
+            "url": { "raw": "{{base_url}}/attachments/upload" }
+          }
+        },
+        {
+          "name": "Download Attachment",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ],
+            "url": { "raw": "{{base_url}}/attachments/1/download" }
+          }
+        },
+        {
+          "name": "Delete Attachment",
+          "request": {
+            "method": "DELETE",
+            "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ],
+            "url": { "raw": "{{base_url}}/attachments/1" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "8. Vendors",
+      "item": [
+        {
+          "name": "List Vendors",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ],
+            "url": { "raw": "{{base_url}}/vendors?page=1&limit=10" }
+          }
+        },
+        {
+          "name": "Get Vendor By Id",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ],
+            "url": { "raw": "{{base_url}}/vendors/1" }
+          }
+        },
+        {
+          "name": "Create Vendor",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"VEND-003\",\n  \"name\": \"Precision Tools Ltd\",\n  \"contact_person\": \"A.K. Sharma\",\n  \"email\": \"contact@precisiontools.com\",\n  \"phone\": \"9876500003\",\n  \"address\": \"Industrial Phase 3, Visakhapatnam\",\n  \"gst_number\": \"36AAAAA1111A1Z0\",\n  \"status\": \"approved\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/vendors" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "9. Outward Requests",
+      "item": [
+        {
+          "name": "Create Outward Request",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"vendor_id\": 1,\n  \"material_name\": \"Structural Steel Plates\",\n  \"material_code\": \"SP-500\",\n  \"quantity\": 25.5,\n  \"unit\": \"MT\",\n  \"purpose\": \"Bending and cutting job work\",\n  \"vehicle_number\": \"AP31 AB 5566\",\n  \"expected_return_date\": \"2026-07-15\",\n  \"attachment_path\": \"uploads/outward/spec_sheet.pdf\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/outward-requests" }
+          }
+        },
+        {
+          "name": "List Outward Requests",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ],
+            "url": { "raw": "{{base_url}}/outward-requests?page=1&limit=10" }
+          }
+        },
+        {
+          "name": "Recommend Outward Request (OS Exec)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"comment\": \"Verified with work order BHEL-WO-2026-09. Recommended.\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/outward-requests/1/recommend" }
+          }
+        },
+        {
+          "name": "Approve Outward Request (Section Head)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"comment\": \"Job work request approved.\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/outward-requests/1/approve" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "10. Inward Requests",
+      "item": [
+        {
+          "name": "Create Inward Request",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"vendor_id\": 1,\n  \"reference_gatepass_number\": \"GP-2026-OUT-001\",\n  \"finished_item_details\": \"Bended and cut steel plates\",\n  \"material_name\": \"Processed Steel Plates\",\n  \"material_code\": \"PSP-500\",\n  \"quantity\": 25.5,\n  \"unit\": \"MT\",\n  \"vehicle_number\": \"AP31 AB 5566\",\n  \"return_date\": \"2026-07-10\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/inward-requests" }
+          }
+        },
+        {
+          "name": "List Inward Requests",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ],
+            "url": { "raw": "{{base_url}}/inward-requests?page=1&limit=10" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "11. Gatepasses",
+      "item": [
+        {
+          "name": "Generate Outward Gatepass",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ],
+            "url": { "raw": "{{base_url}}/gatepasses/outward/1/generate" }
+          }
+        },
+        {
+          "name": "Generate Inward Gatepass",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ],
+            "url": { "raw": "{{base_url}}/gatepasses/inward/1/generate" }
+          }
+        },
+        {
+          "name": "Verify Gatepass (Security)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"remarks\": \"Verified items and vehicle details at BHEL Main Gate 1.\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/gatepasses/1/verify" }
+          }
+        },
+        {
+          "name": "Log Entry Action",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"remarks\": \"Vehicle entered premises.\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/gatepasses/1/entry" }
+          }
+        },
+        {
+          "name": "Log Exit Action",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"remarks\": \"Vehicle exited premises.\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/gatepasses/1/exit" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "12. Reports & Logs",
+      "item": [
+        {
+          "name": "Daily Report",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ],
+            "url": { "raw": "{{base_url}}/reports/daily" }
+          }
+        },
+        {
+          "name": "Audit Logs",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ],
+            "url": { "raw": "{{base_url}}/audit-logs?page=1&limit=20" }
+          }
+        },
+        {
+          "name": "Email Logs",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ],
+            "url": { "raw": "{{base_url}}/email-logs?page=1&limit=20" }
+          }
+        },
+        {
+          "name": "Security Logs",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ],
+            "url": { "raw": "{{base_url}}/security-logs?page=1&limit=20" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "13. Profile Module",
+      "item": [
+        {
+          "name": "Get Logged In User Profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": { "raw": "{{base_url}}/profile" }
+          }
+        },
+        {
+          "name": "Update Profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Admin User\",\n  \"email\": \"admin@bhel.com\",\n  \"department\": \"Supply Chain\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/profile" }
+          }
+        },
+        {
+          "name": "Change Password",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currentPassword\": \"admin123\",\n  \"newPassword\": \"Admin@2026\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/profile/change-password" }
+          }
+        },
+        {
+          "name": "Enable 2FA",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": { "raw": "{{base_url}}/profile/enable-2fa" }
+          }
+        },
+        {
+          "name": "Disable 2FA",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": { "raw": "{{base_url}}/profile/disable-2fa" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "14. Settings Module",
+      "item": [
+        {
+          "name": "Get Settings",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": { "raw": "{{base_url}}/settings" }
+          }
+        },
+        {
+          "name": "Save Settings",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"start_page\": \"dashboard\",\n  \"notification_preference\": \"all\",\n  \"auto_refresh\": true\n}"
+            },
+            "url": { "raw": "{{base_url}}/settings" }
+          }
+        },
+        {
+          "name": "Get Notification Preferences",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": { "raw": "{{base_url}}/settings/notifications" }
+          }
+        },
+        {
+          "name": "Update Notification Preferences",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"notification_preference\": \"all\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/settings/notifications" }
+          }
+        },
+        {
+          "name": "Get Dashboard Preferences",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": { "raw": "{{base_url}}/settings/dashboard" }
+          }
+        },
+        {
+          "name": "Update Dashboard Preferences",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"start_page\": \"dashboard\",\n  \"auto_refresh\": true\n}"
+            },
+            "url": { "raw": "{{base_url}}/settings/dashboard" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "15. Utilities",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{base_url}}/health" }
+          }
+        },
+        {
+          "name": "Database Connectivity Test",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{base_url}}/db-test" }
+          }
+        }
+      ]
+    }
+  ]
+}

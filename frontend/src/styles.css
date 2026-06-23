@@ -1,0 +1,193 @@
+:root {
+  color-scheme: dark;
+  --bg: #050A14;
+  --surface: #111827;
+  --surface-soft: rgba(17, 24, 39, 0.96);
+  --surface-glass: rgba(17, 24, 39, 0.76);
+  --surface-muted: rgba(17, 24, 39, 0.55);
+  --sidebar: #0B1220;
+  --primary: #FFB000;
+  --primary-soft: rgba(255, 176, 0, 0.16);
+  --secondary: #FFC83D;
+  --success: #22C55E;
+  --danger: #EF4444;
+  --warning: #F59E0B;
+  --text-primary: #FFFFFF;
+  --text-secondary: #94A3B8;
+  --border: rgba(255, 255, 255, 0.08);
+  --shadow: 0 28px 90px rgba(0, 0, 0, 0.35);
+  --radius: 24px;
+  --font: 'Inter', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  font-family: var(--font);
+  background: radial-gradient(circle at top left, rgba(255, 176, 0, 0.10), transparent 20%),
+              radial-gradient(circle at bottom right, rgba(255, 255, 255, 0.06), transparent 25%),
+              linear-gradient(180deg, #050A14 0%, #090F1F 100%);
+  color: var(--text-primary);
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 20% 20%, rgba(255, 176, 0, 0.14), transparent 18%),
+              radial-gradient(circle at 85% 10%, rgba(255, 200, 61, 0.08), transparent 14%),
+              radial-gradient(circle at 50% 80%, rgba(255, 255, 255, 0.04), transparent 18%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+button, input, textarea, select {
+  font-family: inherit;
+}
+
+mat-card {
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.mat-card-title,
+.mat-card-subtitle {
+  margin: 0;
+}
+
+.mat-toolbar {
+  background: transparent !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mat-form-field {
+  width: 100%;
+}
+
+button.mat-raised-button,
+button.mat-flat-button,
+button.mat-stroked-button {
+  border-radius: 999px;
+  font-weight: 700;
+  text-transform: none;
+}
+
+button.mat-raised-button.mat-primary,
+button.mat-flat-button.mat-primary {
+  color: #111827;
+}
+
+button.mat-raised-button.mat-primary {
+  background: linear-gradient(135deg, var(--primary), #ffce4b);
+  color: #111827;
+}
+
+button.mat-raised-button.mat-accent {
+  background: linear-gradient(135deg, var(--secondary), #ffe57f);
+  color: #111827;
+}
+
+button.mat-flat-button.mat-primary {
+  color: var(--primary);
+  background: rgba(255, 176, 0, 0.08);
+}
+
+button.mat-stroked-button {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.mat-form-field-appearance-fill .mat-form-field-flex {
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 16px;
+}
+
+.mat-form-field-appearance-outline .mat-form-field-outline {
+  color: rgba(255, 255, 255, 0.16);
+}
+
+.mat-form-field.mat-focused .mat-form-field-label {
+  color: var(--primary) !important;
+}
+
+.mat-input-element,
+.mat-form-field-label,
+.mat-hint,
+.mat-error {
+  color: var(--text-secondary);
+}
+
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-secondary);
+}
+
+.status-chip.pending { background: rgba(245, 158, 11, 0.16); color: #fbbf24; }
+.status-chip.approved { background: rgba(34, 197, 94, 0.16); color: var(--success); }
+.status-chip.rejected { background: rgba(239, 68, 68, 0.16); color: var(--danger); }
+.status-chip.recommended { background: rgba(255, 200, 61, 0.16); color: var(--secondary); }
+.status-chip.security_verified { background: rgba(37, 99, 235, 0.16); color: #93c5fd; }
+.status-chip.completed { background: rgba(34, 197, 94, 0.22); color: var(--success); }
+
+.table-card mat-card-content {
+  padding: 0;
+}
+
+table.mat-table {
+  width: 100%;
+}
+
+.mat-elevation-z1 {
+  box-shadow: none;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.mat-header-row, .mat-row {
+  min-height: 54px;
+}
+
+.mat-header-cell {
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.mat-cell {
+  color: var(--text-primary);
+}
+
+.mat-paginator {
+  padding: 12px 24px;
+}
+
+.mat-list-item {
+  border-radius: 18px;
+  transition: background 0.18s ease;
+}
+
+.mat-list-item:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.mat-badge-content {
+  background: var(--danger);
+  color: #111827;
+}

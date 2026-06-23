@@ -1,0 +1,41 @@
+.inward-list {
+  display: grid;
+  gap: 22px;
+  padding: 4px 0;
+}
+
+.inward-list > mat-card {
+  border-radius: 16px;
+  background: var(--card-bg);
+  border: 1px solid rgba(16,24,40,0.04);
+}
+
+.inward-list .toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.inward-list .search-area {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.inward-list .empty-state {
+  padding: 36px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.table-card mat-card-content {
+  padding: 0;
+}
+
+table.mat-table tbody tr:hover {
+  background: rgba(16,24,40,0.03);
+}

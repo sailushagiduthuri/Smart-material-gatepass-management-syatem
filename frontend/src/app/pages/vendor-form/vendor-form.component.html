@@ -1,0 +1,67 @@
+<div class="vendor-form-shell">
+  <mat-card class="page-card">
+    <mat-card-title>{{ isEdit ? 'Edit Vendor' : 'Add Vendor' }}</mat-card-title>
+    <mat-card-content>
+      <form [formGroup]="vendorForm" (ngSubmit)="submit()">
+        <div class="row-grid">
+          <mat-form-field appearance="fill">
+            <mat-label>Vendor Code</mat-label>
+            <input matInput formControlName="code" />
+            <mat-error *ngIf="vendorForm.get('code')?.hasError('required')">Vendor code is required</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="fill">
+            <mat-label>Vendor Name</mat-label>
+            <input matInput formControlName="name" />
+            <mat-error *ngIf="vendorForm.get('name')?.hasError('required')">Vendor name is required</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="fill">
+            <mat-label>Contact Person</mat-label>
+            <input matInput formControlName="contact_person" />
+          </mat-form-field>
+
+          <mat-form-field appearance="fill">
+            <mat-label>Email</mat-label>
+            <input matInput formControlName="email" />
+            <mat-error *ngIf="vendorForm.get('email')?.hasError('email')">Enter a valid email address</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="fill">
+            <mat-label>Phone</mat-label>
+            <input matInput formControlName="phone" />
+          </mat-form-field>
+
+          <mat-form-field appearance="fill">
+            <mat-label>GST Number</mat-label>
+            <input matInput formControlName="gst_number" />
+          </mat-form-field>
+
+          <mat-form-field appearance="fill" class="full-width">
+            <mat-label>Address</mat-label>
+            <textarea matInput formControlName="address" rows="3"></textarea>
+          </mat-form-field>
+
+          <mat-form-field appearance="fill">
+            <mat-label>Status</mat-label>
+            <mat-select formControlName="status">
+              <mat-option value="pending">Pending</mat-option>
+              <mat-option value="approved">Approved</mat-option>
+              <mat-option value="rejected">Rejected</mat-option>
+              <mat-option value="inactive">Inactive</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <div class="actions">
+          <button mat-stroked-button type="button" (click)="cancel()">Cancel</button>
+          <button mat-raised-button color="primary" type="submit" [disabled]="loading">
+            {{ isEdit ? 'Update Vendor' : 'Save Vendor' }}
+          </button>
+        </div>
+
+        <div class="error" *ngIf="error">{{ error }}</div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

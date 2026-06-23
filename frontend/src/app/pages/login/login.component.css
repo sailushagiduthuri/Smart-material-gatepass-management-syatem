@@ -1,0 +1,131 @@
+.login-shell {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  background-image: 
+    radial-gradient(circle at 10% 10%, rgba(244, 180, 0, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 90% 90%, rgba(37, 99, 235, 0.08) 0%, transparent 40%),
+    linear-gradient(135deg, #F8FAFC 0%, #E2E8F0 100%);
+}
+
+.login-card-container {
+  width: 100%;
+  max-width: 440px;
+}
+
+.login-card {
+  width: 100%;
+  padding: 40px !important;
+  border-radius: 16px !important;
+  background: rgba(255, 255, 255, 0.75) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.06) !important;
+}
+
+.login-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+  margin-bottom: 32px;
+}
+
+.bhel-logo-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.bhel-logo {
+  filter: drop-shadow(0 4px 6px rgba(15, 23, 42, 0.08));
+}
+
+.bhel-text {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 1.25rem;
+  letter-spacing: 0.1em;
+  color: #0F172A;
+}
+
+.login-title {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #1E293B;
+}
+
+.full-width {
+  width: 100%;
+}
+
+mat-form-field {
+  margin-bottom: 8px;
+}
+
+/* Form inputs styling */
+::ng-deep .login-card .mat-form-field-appearance-outline .mat-form-field-flex {
+  background: rgba(255, 255, 255, 0.5) !important;
+  border-radius: 10px !important;
+}
+
+::ng-deep .login-card .mat-form-field-appearance-outline.mat-focused .mat-form-field-flex {
+  background: #FFFFFF !important;
+}
+
+.login-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0 24px;
+}
+
+::ng-deep .remember-me .mat-checkbox-label {
+  color: #475569 !important;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.forgot-link {
+  color: #2563EB;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: color 0.2s;
+}
+
+.forgot-link:hover {
+  color: #1D4ED8;
+  text-decoration: underline;
+}
+
+.login-button {
+  width: 100%;
+  min-height: 48px;
+  font-weight: 700;
+  font-size: 1rem;
+  border-radius: 10px !important;
+  background: #F4B400 !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 12px rgba(244, 180, 0, 0.2) !important;
+}
+
+.login-button:hover {
+  background: #E0A300 !important;
+  transform: translateY(-1px);
+}
+
+.error-message {
+  margin: 8px 0 16px;
+  font-size: 0.9rem;
+  color: #EF4444;
+  text-align: center;
+}

@@ -1,0 +1,138 @@
+<div class="page-header">
+  <div class="header-info">
+    <h1 class="page-title">Attachments Management</h1>
+    <p class="page-subtitle">Track, upload, and download document attachments mapped to inward and outward gatepass requests</p>
+  </div>
+  <div class="header-actions">
+    <button mat-raised-button color="primary" (click)="openUploadDialog()">
+      <mat-icon>cloud_upload</mat-icon> Upload Attachment
+    </button>
+  </div>
+</div>
+
+<div class="table-card">
+  <div *ngIf="loading" class="spinner-container" style="display: flex; justify-content: center; padding: 48px;">
+    <mat-spinner diameter="40"></mat-spinner>
+  </div>
+
+  <div *ngIf="!loading && error" class="error-container" style="color: var(--danger); text-align: center; padding: 24px;">
+    <p>{{ error }}</p>
+  </div>
+
+  <div class="table-container" *ngIf="!loading && !error">
+    <table mat-table [dataSource]="dataSource">
+      
+      <!-- File Name Column -->
+      <ng-container matColumnDef="fileName">
+        <th mat-header-cell *matHeaderCellDef> File Name </th>
+        <td mat-cell *matCellDef="let element" style="font-weight: 600;">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <mat-icon style="color: var(--text-muted);">insert_drive_file</mat-icon>
+            <span>{{element.file_name}}</span>
+          </div>
+        </td>
+      </ng-container>
+
+      <!-- Reference Type Column -->
+      <ng-container matColumnDef="referenceType">
+        <th mat-header-cell *matHeaderCellDef> Reference Type </th>
+        <td mat-cell *matCellDef="let element">
+          <span *ngIf="element.reference_type" style="text-transform: capitalize; background: #F1F5F9; padding: 4px 8px; border-radius: 4px; font-weight: 500;">
+            {{element.reference_type}}
+          </span>
+          <span *ngIf="!element.reference_type" style="color: var(--text-muted);">None</span>
+        </td>
+      </ng-container>
+
+      <!-- Reference ID Column -->
+      <ng-container matColumnDef="referenceId">
+        <th mat-header-cell *matHeaderCellDef> Reference ID </th>
+        <td mat-cell *matCellDef="let element"> {{element.reference_id || 'N/A'}} </td>
+      </ng-container>
+
+      <!-- Uploaded By Column -->
+      <ng-container matColumnDef="uploadedBy">
+        <th mat-header-cell *matHeaderCellDef> Uploaded By </th>
+        <td mat-cell *matCellDef="let element">
+          <span class="user-badge" style="background: rgba(37, 99, 235, 0.08); color: #2563EB; padding: 4px 8px; border-radius: 6px; font-weight: 600; font-size: 0.8rem;">
+            {{element.username}}
+          </span>
+        </td>
+      </ng-container>
+
+      <!-- Uploaded At Column -->
+      <ng-container matColumnDef="uploadedAt">
+        <th mat-header-cell *matHeaderCellDef> Uploaded At </th>
+        <td mat-cell *matCellDef="let element"> {{element.uploaded_at | date:'medium'}} </td>
+      </ng-container>
+
+      <!-- Actions Column -->
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef style="text-align: right;"> Actions </th>
+        <td mat-cell *matCellDef="let element" style="text-align: right;">
+          <button mat-icon-button color="primary" (click)="downloadAttachment(element)" matTooltip="Download File">
+            <mat-icon>cloud_download</mat-icon>
+          </button>
+          <button mat-icon-button color="warn" *ngIf="isAdmin" (click)="deleteAttachment(element)" matTooltip="Delete File">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+
+    <div *ngIf="attachments.length === 0" class="empty-state">
+      <mat-icon style="font-size: 48px; height: 48px; width: 48px; color: var(--text-muted);">attachment</mat-icon>
+      <p>No document attachments found.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Upload Dialog -->
+<ng-template #uploadDialog>
+  <h2 mat-dialog-title class="dialog-header" style="font-family: 'Outfit', sans-serif; font-weight: 700; margin-bottom: 8px;">
+    Upload Attachment File
+  </h2>
+  
+  <mat-dialog-content style="padding-top: 12px;">
+    <div style="display: flex; flex-direction: column; gap: 12px;">
+      
+      <div class="file-upload-container" style="border: 2px dashed #CBD5E1; border-radius: 8px; padding: 24px; text-align: center; background: #F8FAFC;">
+        <input type="file" #fileInput (change)="onFileSelected($event)" style="display: none;">
+        <button mat-raised-button color="accent" type="button" (click)="fileInput.click()">
+          <mat-icon>attach_file</mat-icon> Select File
+        </button>
+        <p style="margin-top: 12px; font-weight: 600; color: var(--text-primary);" *ngIf="selectedFile">
+          {{ selectedFile.name }} ({{ selectedFile.size | number }} bytes)
+        </p>
+        <p style="margin-top: 12px; color: var(--text-muted);" *ngIf="!selectedFile">
+          No file selected yet. Supports PDF, images, etc.
+        </p>
+      </div>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Reference Type (Optional)</mat-label>
+        <mat-select [(ngModel)]="requestType">
+          <mat-option value="">-- None --</mat-option>
+          <mat-option value="outward">Outward Request</mat-option>
+          <mat-option value="inward">Inward Request</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Reference ID (Optional)</mat-label>
+        <input matInput type="number" [(ngModel)]="requestId" placeholder="e.g. 12">
+      </mat-form-field>
+
+    </div>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end" style="padding: 16px 24px 24px;">
+    <button mat-button mat-dialog-close [disabled]="uploading">Cancel</button>
+    <button mat-raised-button color="primary" (click)="uploadAttachment()" [disabled]="!selectedFile || uploading">
+      {{ uploading ? 'Uploading...' : 'Upload File' }}
+    </button>
+  </mat-dialog-actions>
+</ng-template>

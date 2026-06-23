@@ -1,0 +1,172 @@
+{
+  "info": {
+    "name": "BHEL-HPVP Backend API",
+    "_postman_id": "bhel-hpvp-backend-collection",
+    "description": "Auto-generated Postman collection for BHEL-HPVP backend (import into Postman)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:5050/api/v1" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{base_url}}/health", "host": ["{{base_url}}"], "path": ["health"] }
+      }
+    },
+    {
+      "name": "DB Test",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{base_url}}/db-test", "host": ["{{base_url}}"], "path": ["db-test"] }
+      }
+    },
+    {
+      "name": "Auth - Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"<YOUR_PASSWORD>\"\n}"
+        },
+        "url": { "raw": "{{base_url}}/auth/login", "host": ["{{base_url}}"], "path": ["auth","login"] }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status is 200', function() { pm.response.to.have.status(200); });",
+              "var json = pm.response.json();",
+              "if (json && json.data && json.data.token) { pm.environment.set('token', json.data.token); }"]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Vendors - List",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": { "raw": "{{base_url}}/vendors", "host": ["{{base_url}}"], "path": ["vendors"] }
+      }
+    },
+    {
+      "name": "Vendors - Create",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"code\": \"VEND-003\",\n  \"name\": \"Example Vendor\",\n  \"contact_person\": \"Raj Kumar\",\n  \"email\": \"vendor@example.com\",\n  \"phone\": \"9999999999\",\n  \"address\": \"Some address\"\n}"
+        },
+        "url": { "raw": "{{base_url}}/vendors", "host": ["{{base_url}}"], "path": ["vendors"] }
+      }
+    },
+    {
+      "name": "Vendors - Get By Id",
+      "request": {
+        "method": "GET",
+        "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ],
+        "url": { "raw": "{{base_url}}/vendors/:id", "host": ["{{base_url}}"], "path": ["vendors","/:id"] }
+      }
+    },
+    {
+      "name": "Outward - Create Request",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" } ],
+        "body": { "mode": "raw", "raw": "{\n  \"vendor_id\": 1,\n  \"material_name\": \"Steel Rod\",\n  \"material_code\": \"SR-100\",\n  \"quantity\": 10,\n  \"unit\": \"pcs\",\n  \"purpose\": \"Site work\",\n  \"vehicle_number\": \"UP32 AB 1234\",\n  \"expected_return_date\": \"2026-07-01\"\n}" },
+        "url": { "raw": "{{base_url}}/outward-requests", "host": ["{{base_url}}"], "path": ["outward-requests"] }
+      }
+    },
+    {
+      "name": "Outward - List",
+      "request": {
+        "method": "GET",
+        "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ],
+        "url": { "raw": "{{base_url}}/outward-requests", "host": ["{{base_url}}"], "path": ["outward-requests"] }
+      }
+    },
+    {
+      "name": "Outward - Get By Id",
+      "request": {
+        "method": "GET",
+        "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ],
+        "url": { "raw": "{{base_url}}/outward-requests/:id", "host": ["{{base_url}}"], "path": ["outward-requests","/:id"] }
+      }
+    },
+    {
+      "name": "Outward - Recommend",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" } ],
+        "body": { "mode": "raw", "raw": "{\n  \"comment\": \"Looks OK\"\n}" },
+        "url": { "raw": "{{base_url}}/outward-requests/:id/recommend", "host": ["{{base_url}}"], "path": ["outward-requests","/:id","recommend"] }
+      }
+    },
+    {
+      "name": "Outward - Approve",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" } ],
+        "body": { "mode": "raw", "raw": "{\n  \"comment\": \"Approved\"\n}" },
+        "url": { "raw": "{{base_url}}/outward-requests/:id/approve", "host": ["{{base_url}}"], "path": ["outward-requests","/:id","approve"] }
+      }
+    },
+    {
+      "name": "Gatepass - Generate Outward",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ],
+        "url": { "raw": "{{base_url}}/gatepasses/outward/:id/generate", "host": ["{{base_url}}"], "path": ["gatepasses","outward",":id","generate"] }
+      }
+    },
+    {
+      "name": "Gatepass - Get",
+      "request": {
+        "method": "GET",
+        "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ],
+        "url": { "raw": "{{base_url}}/gatepasses/:id", "host": ["{{base_url}}"], "path": ["gatepasses",":id"] }
+      }
+    },
+    {
+      "name": "Gatepass - Download PDF",
+      "request": {
+        "method": "GET",
+        "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ],
+        "url": { "raw": "{{base_url}}/gatepasses/:id/download", "host": ["{{base_url}}"], "path": ["gatepasses",":id","download"] }
+      }
+    },
+    {
+      "name": "Gatepass - Verify (Security)",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" } ],
+        "body": { "mode": "raw", "raw": "{\n  \"remarks\": \"Verified at gate\"\n}" },
+        "url": { "raw": "{{base_url}}/gatepasses/:id/verify", "host": ["{{base_url}}"], "path": ["gatepasses",":id","verify"] }
+      }
+    },
+    {
+      "name": "Stats - Summary",
+      "request": {
+        "method": "GET",
+        "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ],
+        "url": { "raw": "{{base_url}}/stats/summary", "host": ["{{base_url}}"], "path": ["stats","summary"] }
+      }
+    }
+  ]
+}

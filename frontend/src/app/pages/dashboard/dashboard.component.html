@@ -1,0 +1,50 @@
+<div class="dashboard-shell">
+  <section class="dashboard-hero">
+    <div class="hero-content">
+      <div class="hero-badge">Enterprise operations</div>
+      <h1>Manage every material movement with precision and speed.</h1>
+      <p>Track vendors, approvals, gatepasses, security checks, and audit readiness from one unified industrial dashboard.</p>
+      <div class="hero-actions">
+        <button mat-raised-button color="primary" routerLink="/vendors">Vendors</button>
+        <button mat-stroked-button color="primary" routerLink="/gatepasses">Gatepasses</button>
+      </div>
+    </div>
+
+    <div class="hero-panels">
+      <div class="hero-metric">
+        <span>8.4K</span>
+        <p>Movements tracked</p>
+      </div>
+      <div class="hero-metric">
+        <span>100%</span>
+        <p>Security validated</p>
+      </div>
+      <div class="hero-metric">
+        <span>24/7</span>
+        <p>Operational visibility</p>
+      </div>
+    </div>
+  </section>
+
+
+  <div class="charts-row">
+    <mat-card class="chart-card">
+      <mat-card-title>Request status breakdown</mat-card-title>
+      <mat-card-content>
+        <canvas #pieCanvas></canvas>
+      </mat-card-content>
+    </mat-card>
+    <mat-card class="chart-card">
+      <mat-card-title>Trend overview</mat-card-title>
+      <mat-card-content>
+        <canvas #lineCanvas></canvas>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <div class="status-strip">
+    <span>Production floor ready</span>
+    <span>Audit logs synced</span>
+    <span>Security verified</span>
+  </div>
+</div>

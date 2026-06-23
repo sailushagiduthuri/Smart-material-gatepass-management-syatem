@@ -1,0 +1,44 @@
+.shell-container {
+  min-height: 100vh;
+  background: #F8FAFC;
+}
+
+.shell-sidenav {
+  width: 260px;
+  background: #0F172A;
+  border-right: none;
+  overflow: hidden;
+  padding: 0 !important;
+}
+
+.shell-content {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #F8FAFC;
+}
+
+.shell-main {
+  flex: 1;
+  padding: 32px;
+  background: #F8FAFC;
+}
+
+.page-wrapper {
+  display: block;
+}
+
+.login-layout-wrapper {
+  min-height: 100vh;
+  background: #F8FAFC;
+}
+
+@media (max-width: 960px) {
+  .shell-sidenav {
+    width: 260px;
+  }
+
+  .shell-main {
+    padding: 16px;
+  }
+}

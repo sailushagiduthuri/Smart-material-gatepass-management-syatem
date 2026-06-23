@@ -1,0 +1,31 @@
+.outward-form-shell {
+  padding: 24px;
+}
+
+.outward-form-shell mat-card {
+  border-radius: 28px;
+  border: 1px solid rgba(15, 41, 67, 0.08);
+}
+
+.row-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.error {
+  margin-top: 18px;
+  color: #d32f2f;
+  font-weight: 600;
+}

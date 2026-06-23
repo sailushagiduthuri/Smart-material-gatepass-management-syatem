@@ -1,0 +1,162 @@
+.sidebar-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #0F172A;
+  color: #FFFFFF;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 24px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.brand-logo-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand-logo-svg {
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.15));
+}
+
+.brand-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-title {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  letter-spacing: 0.05em;
+  line-height: 1.2;
+}
+
+.brand-subtitle {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #94A3B8;
+  margin-top: 2px;
+}
+
+.nav-container {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 16px 12px;
+  overflow-y: auto;
+}
+
+mat-nav-list {
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.main-nav {
+  flex: 1;
+}
+
+.sidebar-divider-container {
+  padding: 12px 4px;
+}
+
+.sidebar-divider {
+  border-top-color: rgba(255, 255, 255, 0.06) !important;
+}
+
+.bottom-nav {
+  margin-top: auto;
+}
+
+/* Style both legacy and MDC list items */
+a.mat-list-item,
+a.mat-mdc-list-item {
+  height: 42px !important;
+  border-radius: 10px !important;
+  color: #FFFFFF !important;
+  margin: 0 !important;
+  display: flex;
+  align-items: center;
+  transition: all 0.2s ease;
+  background: transparent !important;
+
+  --mdc-list-list-item-label-text-color: #FFFFFF !important;
+  --mdc-list-list-item-leading-icon-color: #FFFFFF !important;
+
+  ::ng-deep {
+    .mat-list-item-content,
+    .mdc-list-item__content,
+    .mdc-list-item__primary-text,
+    .nav-label {
+      display: flex !important;
+      align-items: center !important;
+      padding: 0 !important;
+      gap: 12px;
+      width: 100%;
+      color: #FFFFFF !important;
+      font-size: 0.9rem !important;
+      font-weight: 500 !important;
+    }
+
+    mat-icon {
+      color: #FFFFFF !important;
+      margin: 0 !important;
+      font-size: 20px;
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+
+  &:hover {
+    background: #1E293B !important;
+  }
+
+  &.active {
+    background: #F4B400 !important;
+    --mdc-list-list-item-label-text-color: #FFFFFF !important;
+    --mdc-list-list-item-leading-icon-color: #FFFFFF !important;
+    
+    ::ng-deep {
+      .mat-list-item-content,
+      .mdc-list-item__content,
+      .mdc-list-item__primary-text,
+      .nav-label {
+        color: #FFFFFF !important;
+        font-weight: 600 !important;
+      }
+      
+      mat-icon {
+        color: #FFFFFF !important;
+      }
+    }
+  }
+}
+
+.logout-item {
+  &:hover {
+    background: rgba(239, 68, 68, 0.1) !important;
+    
+    ::ng-deep {
+      .mat-list-item-content,
+      .mdc-list-item__content,
+      .mdc-list-item__primary-text,
+      .nav-label {
+        color: #EF4444 !important;
+      }
+      
+      mat-icon {
+        color: #EF4444 !important;
+      }
+    }
+  }
+}

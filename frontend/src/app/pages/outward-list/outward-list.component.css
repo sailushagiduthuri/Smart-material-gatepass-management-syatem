@@ -1,0 +1,45 @@
+.outward-list {
+  display: grid;
+  gap: 22px;
+  padding: 4px 0;
+}
+
+.outward-list > mat-card {
+  border-radius: 16px;
+  background: var(--card-bg);
+  border: 1px solid rgba(16,24,40,0.04);
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+  align-items: center;
+}
+
+.search-area {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
+
+.mat-form-field {
+  min-width: 220px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 36px;
+  color: var(--text-muted);
+}
+
+.table-card mat-card-content {
+  padding: 0;
+}
+
+table.mat-table tbody tr:hover {
+  background: rgba(16,24,40,0.03);
+}

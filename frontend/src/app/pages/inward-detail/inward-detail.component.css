@@ -1,0 +1,60 @@
+.inward-detail-shell {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.inward-detail-shell mat-card {
+  border-radius: 16px;
+  border: 1px solid rgba(16,24,40,0.04);
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.details-grid div {
+  background: var(--card-bg);
+  color: var(--text-dark);
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(16,24,40,0.04);
+}
+
+.section {
+  margin-top: 24px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.gatepass-status {
+  margin-top: 18px;
+  display: grid;
+  gap: 10px;
+}
+
+.loading-state {
+  padding: 24px;
+  text-align: center;
+}
+
+.error {
+  color: #d32f2f;
+  margin-top: 18px;
+}
+
+mat-card-actions {
+  display: flex;
+  justify-content: flex-start;
+  padding: 24px;
+}
+
+.status-chip { font-weight: 700; }
